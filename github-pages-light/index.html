@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Cursus naar lichte tekst</title>
+    <link rel="icon" href="public/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js"></script>
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Lokale OCR-scanner</p>
+          <h1>Cursus naar lichte tekst</h1>
+        </div>
+        <span class="privacy-pill">Beelden niet bewaard</span>
+      </header>
+
+      <section class="status-band" aria-live="polite">
+        <p id="mainInstruction" class="instruction">Tik op Start scannen.</p>
+        <p id="subInstruction" class="sub-instruction">Pagina's gescand: 0</p>
+      </section>
+
+      <nav class="action-bar" aria-label="Hoofdacties">
+        <button id="startButton" class="primary-action" type="button">Start scannen</button>
+        <button id="stopButton" type="button" disabled>Stoppen</button>
+        <button id="textButton" type="button">Bekijk tekst</button>
+        <button id="exportButton" type="button">Exporteer</button>
+      </nav>
+
+      <section id="scannerView" class="scanner-view">
+        <div class="camera-frame">
+          <video id="cameraVideo" playsinline muted></video>
+          <div class="page-guide" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div id="scanPulse" class="scan-pulse" aria-hidden="true"></div>
+        </div>
+
+        <div class="meter-grid" aria-label="Scancontrole">
+          <div>
+            <span>Licht</span>
+            <strong id="lightMetric">--</strong>
+          </div>
+          <div>
+            <span>Scherpte</span>
+            <strong id="sharpMetric">--</strong>
+          </div>
+          <div>
+            <span>Stil</span>
+            <strong id="stableMetric">--</strong>
+          </div>
+          <div>
+            <span>Pagina</span>
+            <strong id="pageMetric">--</strong>
+          </div>
+        </div>
+
+        <div class="progress-strip">
+          <div id="qualityFill"></div>
+        </div>
+      </section>
+
+      <section id="textView" class="text-view" hidden>
+        <div class="course-toolbar">
+          <label>
+            Cursustitel
+            <input id="courseTitle" type="text" autocomplete="off" placeholder="Bijv. Biologie hoofdstuk 4" />
+          </label>
+          <button id="copyButton" type="button">Kopieer alles</button>
+        </div>
+
+        <div id="pagesList" class="pages-list"></div>
+
+        <div id="emptyTextState" class="empty-state">
+          Nog geen tekst. Start de scanner en houd je gsm boven de eerste pagina.
+        </div>
+      </section>
+
+      <section id="exportPanel" class="export-panel" hidden>
+        <button id="downloadTxt" type="button">Download .txt</button>
+        <button id="downloadMd" type="button">Download .md</button>
+        <button id="downloadDocx" type="button">Download .docx</button>
+        <button id="clearButton" class="danger-action" type="button">Wis tekst</button>
+      </section>
+
+      <canvas id="analysisCanvas" hidden></canvas>
+    </main>
+  </body>
+</html>
